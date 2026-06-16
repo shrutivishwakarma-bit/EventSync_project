@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EventSync – Wireframes</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg:       #F0EEE9;
+  --surface:  #FAF9F6;
+  --border:   #C8C4BC;
+  --text:     #1C1917;
+  --muted:    #78716C;
+  --faint:    #E2DED8;
+  --accent:   #1C1917;
+  --phone-w:  280px;
+  --phone-h:  560px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--bg);
+  font-family: 'Inter', sans-serif;
+  color: var(--text);
+  padding: 48px 32px 80px;
+}
+
+/* ── Page header ── */
+.page-header {
+  max-width: 1400px;
+  margin: 0 auto 56px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 2px solid var(--text);
+  padding-bottom: 20px;
+}
+.page-header h1 {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.page-header p { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.page-header .meta { text-align: right; font-size: 11px; color: var(--muted); line-height: 1.7; }
+
+/* ── Flow section ── */
+.flow-section {
+  max-width: 1400px;
+  margin: 0 auto 72px;
+}
+
+.flow-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.flow-label .flow-num {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 3px 10px;
+  border-radius: 2px;
+}
+.flow-label h2 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+.flow-label .flow-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── Screens row ── */
+.screens-row {
+  display: flex;
+  gap: 0;
+  align-items: flex-start;
+}
+
+/* ── Arrow connector ── */
+.arrow-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+  margin-top: 80px;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.arrow-connector .arrow-line {
+  width: 32px;
+  height: 1px;
+  background: var(--muted);
+  position: relative;
+}
+.arrow-connector .arrow-line::after {
+  content: '›';
+  position: absolute;
+  right: -6px;
+  top: -8px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.arrow-connector .arrow-label {
+  font-size: 8px;
+  color: var(--muted);
+  text-align: center;
+  letter-spacing: 0.05em;
+  max-width: 48px;
+}
+
+/* ── Phone shell ── */
+.phone-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.screen-annotation {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+}
+
+.phone {
+  width: var(--phone-w);
+  height: var(--phone-h);
+  background: var(--surface);
+  border: 2px solid var(--text);
+  border-radius: 32px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-shadow: 4px 4px 0 var(--text);
+}
+
+/* status bar */
+.status-bar {
+  height: 28px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--faint);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  flex-shrink: 0;
+}
+.status-bar .time { font-size: 9px; font-weight: 700; color: var(--text); }
+.status-bar .icons { font-size: 8px; color: var(--muted); letter-spacing: 2px; }
+
+/* top nav bar */
+.nav-bar {
+  height: 44px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--faint);
+  flex-shrink: 0;
+  background: var(--surface);
+}
+.nav-bar .nav-title { font-size: 13px; font-weight: 700; color: var(--text); }
+.nav-bar .nav-back  { font-size: 11px; color: var(--muted); cursor: pointer; }
+.nav-bar .nav-action { font-size: 10px; font-weight: 600; color: var(--text);
+  background: var(--faint); padding: 3px 8px; border-radius: 4px; }
+
+/* screen body */
+.screen-body {
+  flex: 1;
+  overflow: hidden;
+  padding: 14px 14px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* bottom tab bar */
+.tab-bar {
+  height: 52px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  background: var(--surface);
+  flex-shrink: 0;
+  padding: 0 4px;
+}
+.tab-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.tab-item.active { background: var(--faint); }
+.tab-icon { font-size: 15px; }
+.tab-label { font-size: 7px; font-weight: 600; color: var(--muted); letter-spacing: 0.05em; }
+.tab-item.active .tab-label { color: var(--text); }
+
+/* ── Shared UI atoms ── */
+.chip {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 20px;
+  letter-spacing: 0.04em;
+}
+.chip-solid  { background: var(--text); color: var(--surface); }
+.chip-outline{ border: 1px solid var(--border); color: var(--muted); }
+.chip-fill   { background: var(--faint); color: var(--text); }
+.chip-green  { background: #D1FAE5; color: #065F46; }
+.chip-amber  { background: #FEF3C7; color: #92400E; }
+.chip-red    { background: #FEE2E2; color: #991B1B; }
+
+.section-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.divider { height: 1px; background: var(--faint); flex-shrink: 0; }
+
+/* search bar */
+.search-bar {
+  height: 34px;
+  background: var(--faint);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.search-bar .s-icon { font-size: 11px; color: var(--muted); }
+.search-bar .s-text { font-size: 10px; color: var(--muted); }
+
+/* filter chips row */
+.filter-row {
+  display: flex;
+  gap: 5px;
+  flex-wrap: nowrap;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* event card — full */
+.event-card {
+  background: var(--faint);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.ec-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.ec-title { font-size: 11px; font-weight: 700; color: var(--text); line-height: 1.3; }
+.ec-meta  { font-size: 9px; color: var(--muted); display: flex; gap: 8px; align-items: center; }
+.ec-dot   { width: 3px; height: 3px; background: var(--muted); border-radius: 50%; }
+.ec-bar   { display: flex; gap: 5px; align-items: center; }
+.capacity-track {
+  flex: 1;
+  height: 3px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.capacity-fill { height: 100%; background: var(--text); border-radius: 2px; }
+.capacity-label { font-size: 8px; color: var(--muted); }
+
+/* event card — compact list row */
+.event-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--faint);
+  flex-shrink: 0;
+}
+.event-row:last-child { border-bottom: none; }
+.er-date {
+  background: var(--text);
+  color: var(--surface);
+  border-radius: 6px;
+  padding: 5px 7px;
+  text-align: center;
+  min-width: 34px;
+  flex-shrink: 0;
+}
+.er-day { font-size: 13px; font-weight: 800; display: block; line-height: 1; }
+.er-mon { font-size: 7px; font-weight: 600; letter-spacing: 0.08em; opacity: 0.8; }
+.er-info { flex: 1; }
+.er-title { font-size: 10px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+.er-sub   { font-size: 9px; color: var(--muted); }
+.er-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
+
+/* form elements */
+.form-group { display: flex; flex-direction: column; gap: 3px; flex-shrink: 0; }
+.form-label { font-size: 9px; font-weight: 600; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+.form-input {
+  background: var(--faint);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 10px;
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+}
+.form-input.filled { border-color: var(--text); background: white; }
+.form-input.placeholder { color: var(--muted); }
+
+/* CTA button */
+.btn-primary {
+  height: 38px;
+  background: var(--text);
+  color: var(--surface);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.btn-secondary {
+  height: 34px;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+/* stat box */
+.stat-row { display: flex; gap: 7px; flex-shrink: 0; }
+.stat-box {
+  flex: 1;
+  background: var(--faint);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.stat-num { font-size: 18px; font-weight: 800; color: var(--text); }
+.stat-lbl { font-size: 8px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* notification item */
+.notif-item {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--faint);
+  flex-shrink: 0;
+}
+.notif-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+.notif-body { flex: 1; }
+.notif-title { font-size: 10px; font-weight: 700; color: var(--text); margin-bottom: 1px; }
+.notif-text  { font-size: 9px; color: var(--muted); line-height: 1.4; }
+.notif-time  { font-size: 8px; color: var(--muted); flex-shrink: 0; margin-top: 1px; }
+
+/* admin list row */
+.admin-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--faint);
+  flex-shrink: 0;
+}
+.admin-row:last-child { border-bottom: none; }
+.ar-left { flex: 1; }
+.ar-title { font-size: 10px; font-weight: 700; color: var(--text); }
+.ar-sub   { font-size: 8px; color: var(--muted); margin-top: 1px; }
+
+/* progress bar */
+.prog-wrap { flex-shrink: 0; }
+.prog-label-row { display: flex; justify-content: space-between; font-size: 9px; color: var(--muted); margin-bottom: 3px; }
+.prog-track { height: 4px; background: var(--faint); border-radius: 2px; overflow: hidden; }
+.prog-fill  { height: 100%; background: var(--text); border-radius: 2px; }
+
+/* QR placeholder */
+.qr-box {
+  width: 90px;
+  height: 90px;
+  background: var(--faint);
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+/* rating stars */
+.stars { font-size: 16px; letter-spacing: 2px; flex-shrink: 0; }
+
+/* annotation callout */
+.callout {
+  display: flex;
+  gap: 5px;
+  align-items: flex-start;
+  background: #FFFBEB;
+  border: 1px solid #FDE68A;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 9px;
+  color: #92400E;
+  line-height: 1.4;
+  flex-shrink: 0;
+}
+
+/* greeting header block */
+.greeting-block {
+  background: var(--text);
+  color: var(--surface);
+  border-radius: 10px;
+  padding: 12px 13px;
+  flex-shrink: 0;
+}
+.greeting-block .g-hi  { font-size: 9px; opacity: 0.6; margin-bottom: 2px; }
+.greeting-block .g-name{ font-size: 14px; font-weight: 800; }
+.greeting-block .g-sub { font-size: 9px; opacity: 0.7; margin-top: 3px; }
+
+/* avatar row */
+.avatar-row { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
+.avatar { width: 32px; height: 32px; background: var(--faint); border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; }
+.avatar-info .av-name { font-size: 11px; font-weight: 700; color: var(--text); }
+.avatar-info .av-role { font-size: 9px; color: var(--muted); }
+
+/* success state */
+.success-icon { font-size: 36px; text-align: center; flex-shrink: 0; }
+.success-title { font-size: 14px; font-weight: 800; text-align: center; color: var(--text); }
+.success-sub { font-size: 10px; text-align: center; color: var(--muted); line-height: 1.5; }
+
+/* ── Annotation panel beside phone ── */
+.annotated-phone {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+.annotations {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 60px;
+  min-width: 160px;
+  max-width: 170px;
+}
+.ann-item {
+  display: flex;
+  gap: 7px;
+  align-items: flex-start;
+}
+.ann-num {
+  width: 16px;
+  height: 16px;
+  background: var(--text);
+  color: var(--surface);
+  border-radius: 50%;
+  font-size: 8px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.ann-text { font-size: 10px; color: var(--muted); line-height: 1.5; }
+.ann-text strong { color: var(--text); font-weight: 700; }
+
+/* ── Section divider ── */
+.big-divider {
+  max-width: 1400px;
+  margin: 0 auto 56px;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── Legend ── */
+.legend {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  padding: 16px 20px;
+  background: var(--faint);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 56px;
+  flex-wrap: wrap;
+}
+.legend-title { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.legend-item { display: flex; align-items: center; gap: 6px; font-size: 10px; color: var(--muted); }
+.legend-item .lswatch { width: 20px; height: 10px; border-radius: 2px; }
+
+</style>
+</head>
+<body>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div>
+    <h1>EventSync — Low-Fidelity Wireframes</h1>
+    <p>College Event Management App · All User Flows · v1.0</p>
+  </div>
+  <div class="meta">
+    Prepared by: Shruti Vishwakarma<br>
+    Role: Business Analyst<br>
+    Document: WF-01 · June 2026
+  </div>
+</div>
+
+<!-- LEGEND -->
+<div class="legend">
+  <span class="legend-title">Legend</span>
+  <div class="legend-item"><div class="lswatch" style="background:#1C1917;"></div> Active / selected element</div>
+  <div class="legend-item"><div class="lswatch" style="background:#E2DED8; border:1px solid #C8C4BC;"></div> Inactive / placeholder</div>
+  <div class="legend-item"><div class="lswatch" style="background:#D1FAE5; border:1px solid #A7F3D0;"></div> Success / confirmed state</div>
+  <div class="legend-item"><div class="lswatch" style="background:#FEF3C7; border:1px solid #FDE68A;"></div> Warning / annotation</div>
+  <div class="legend-item"><div class="lswatch" style="background:#FEE2E2; border:1px solid #FECACA;"></div> Error / closed state</div>
+</div>
+
+
+<!-- ══════════════════════════════════════ -->
+<!-- FLOW A: STUDENT ONBOARDING            -->
+<!-- ══════════════════════════════════════ -->
+<div class="flow-section">
+  <div class="flow-label">
+    <span class="flow-num">Flow A</span>
+    <h2>Student Onboarding</h2>
+    <div class="flow-line"></div>
+  </div>
+
+  <div class="screens-row">
+
+    <!-- A1: Splash -->
+    <div class="phone-wrap">
+      <span class="screen-annotation">A1 · Splash</span>
+      <div class="phone">
+        <div class="status-bar"><span class="time">9:41</span><span class="icons">●●● ▮▮▮</span></div>
+        <div class="screen-body" style="justify-content:center; align-items:center; gap:16px;">
+          <div style="font-size:42px;">📅</div>
+          <div style="text-align:center;">
+            <div style="font-size:22px;font-weight:900;letter-spacing:-0.5px;">EventSync</div>
+            <div style="font-size:10px;color:var(--muted);margin-top:4px;">Your college, all in one place</div>
+          </div>
+          <div style="width:40px;height:3px;background:var(--faint);border-radius:2px;margin-top:20px;">
+            <div style="width:30%;height:100%;background:var(--text);border-radius:2px;animation:none;"></div>
+          </div>
+        </div>
+        <div style="padding:0 14px 20px;">
+          <div class="btn-primary">Get Started</div>
+          <div style="text-align:center;font-size:9px;color:var(--muted);margin-top:8px;">Already have an account? <span style="color:var(--text);font-weight:700;">Sign in</span></div>
+        </div>
+      </div>
+      <div class="annotations">
+        <div class="ann-item"><div class="ann-num">1</div><div class="ann-text"><strong>Brand mark</strong> — icon + wordmark centred</div></div>
+        <div class="ann-item"><div class="ann-num">2</div><div class="ann-text"><strong>Loading indicator</strong> — minimal progress bar</div></div>
+        <div class="ann-item"><div class="ann-num">3</div><div class="ann-text"><strong>CTA</strong> routes to role select screen</div></div>
+      </div>
+    </div>
+
+    <div class="arrow-connector"><div class="arrow-line"></div><div class="arrow-label">tap Get Started</div></div>
+
+    <!-- A2: Role Select -->
+    <div class="phone-wrap">
+      <span class="screen-annotation">A2 · Select Role</span>
+      <div class="phone">
+        <div class="status-bar"><span class="time">9:41</span><span class="icons">●●● ▮▮▮</span></div>
+        <div class="nav-bar"><span class="nav-back">‹ Back</span><span class="nav-title">Who are you?</span><span></span></div>
+        <div class="screen-body" style="justify-content:center; gap:12px; padding-top:20px;">
+          <div style="font-size:11px;color:var(--muted);text-align:center;margin-bottom:8px;">Select your role to continue</div>
+          <div style="background:var(--text);color:var(--surface);border-radius:12px;padding:16px;display:flex;gap:12px;align-items:center;">
+            <span style="font-size:24px;">🎓</span>
+            <div><div style="font-size:12px;font-weight:700;">Student</div><div style="font-size:9px;opacity:0.7;margin-top:2px;">Browse & register for events</div></div>
+            <span style="margin-left:auto;font-size:14px;">›</span>
+          </div>
+          <div style="background:var(--faint);border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;gap:12px;align-items:center;">
+            <span style="font-size:24px;">👩‍🏫</span>
+            <div><div style="font-size:12px;font-weight:700;">Faculty</div><div style="font-size:9px;color:var(--muted);margin-top:2px;">Create & manage events</div></div>
+            <span style="margin-left:auto;font-size:14px;color:var(--muted);">›</span>
+          </div>
+          <div style="background:var(--faint);border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;gap:12px;align-items:center;">
+            <span style="font-size:24px;">🏫</span>
+            <div><div style="font-size:12px;font-weight:700;">Admin</div><div style="font-size:9px;color:var(--muted);margin-top:2px;">Approve & oversee all events</div></div>
+            <span style="margin-left:auto;font-size:14px;color:var(--muted);">›</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow-connector"><div class="arrow-line"></div><div class="arrow-label">select Student</div></div>
+
+    <!-- A3: Register -->
+    <div class="phone-wrap">
+      <span class="screen-annotation">A3 · Sign Up</span>
+      <div class="phone">
+        <div class="status-bar"><span class="time">9:41</span><span class="icons">●●● ▮▮▮</span></div>
+        <div class="nav-bar"><span class="nav-back">‹ Back</span><span class="nav-title">Create Account</span><span></span></div>
+        <div class="screen-body" style="gap:8px; padding-top:10px;">
+          <div class="form-group">
+            <span class="form-label">Full Name</span>
+            <div class="form-input filled">Priya Sharma</div>
+          </div>
+          <div class="form-group">
+            <span class="form-label">College Email</span>
+            <div class="form-input filled">priya@sgcollege.edu</div>
+          </div>
+          <div class="form-group">
+            <span class="form-label">Roll Number</span>
+            <div class="form-input filled">B.COM/22/047</div>
+          </div>
+          <div class="form-group">
+            <span class="form-label">Department</span>
+            <div class="form-input filled">Commerce</div>
+          </div>
+          <div class="form-group">
+            <span class="form-label">Password</span>
+            <div class="form-input placeholder">Create password</div>
+          </div>
+          <div class="callout">⚠ Use your college-issued email — accounts are verified against the college database.</div>
+          <div class="btn-primary" style="margin-top:4px;">Create Account →</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow-connector"><div class="arrow-line"></div><div class="arrow-label">submit form</div></div>
+
+    <!-- A4: Home -->
+    <div class="phone-wrap">
+      <span class="screen-annotation">A4 · Home Feed</span>
+      <div class="phone">
+        <div class="status-bar"><span class="time">9:41</span><span class="icons">●●● ▮▮▮</span></div>
+        <div class="screen-body" style="padding-top:12px;">
+          <div class="greeting-block">
+            <div class="g-hi">Good morning 👋</div>
+            <div class="g-name">Priya Sharma</div>
+            <div class="g-sub">3 events this week · 1 reminder today</div>
+          </div>
+          <div class="section-label">Upcoming for you</div>
+          <div class="event-card">
+            <div class="ec-top"><div class="ec-title">Tech Fest 2024</div><span class="chip chip-amber">Tomorrow</span></div>
+            <div class="ec-meta"><span>📅 Mar 15</span><div class="ec-dot"></div><span>🏛 Auditorium</span></div>
+            <div class="ec-bar"><div class="capacity-track"><div class="capacity-fill" style="width:78%;"></div></div><span class="capacity-label">78% full</span></div>
+          </div>
+          <div class="event-card">
+            <div class="ec-top"><div class="ec-title">Business Quiz</div><span class="chip chip-green">Registered</span></div>
+            <div class="ec-meta"><span>📅 Mar 18</span><div class="ec-dot"></div><span>📚 Room 101</span></div>
+          </div>
+          <div class="section-label" style="margin-top:2px;">Explore categories</div>
+          <div class="filter-row">
+            <span class="chip chip-solid">All</span>
+            <span class="chip chip-outline">Tech</span>
+            <span class="chip chip-outline">Sports</span>
+            <span class="chip chip-outline">Culture</span>
+          </div>
+        </div>
+        <div class="tab-bar">
+          <div class="tab-item active"><span class="tab-icon">🏠</span><span class="tab-label">Home</span></div>
+          <div class="tab-item"><span class="tab-icon">📋</span><span class="tab-label">Events</span></div>
+          <div class="tab-item"><span class="tab-icon">🎫</span><span class="tab-label">My Events</span></div>
+          <div class="tab-item"><span class="tab-icon">🔔</span><span class="tab-label">Alerts</span></div>
+          <div class="tab-item"><span class="tab-icon">👤</span><span class="tab-label">Profile</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="big-divider"></div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- FLOW B: EVENT DISCOVERY & REGISTRATION -->
+<!-- ══════════════════════════════════════ -->
+<div class="flow-section">
+  <div class="flow-label">
+    <span class="flow-num">Flow B</span>
+    <h2>Event Discovery & Registration (Student)</h2>
+    <div class="flow-line"></div>
+  </div>
+
+  <div class="screens-row">
+
+    <!-- B1: Browse Events -->
+    <div class="phone-wrap">
+      <span class="screen-annotation">B1 · Browse Events</span>
+      <div class="phone">
+        <div class="status-bar"><span class="time">10:02</span><span class="icons">●●● ▮▮▮</span></div>
+        <div class="nav-bar"><span></span><span class="nav-title">Events</span><span class="nav-action">Filter ≡</span></div>
+        <div class="screen-body">
+          <div class="search-bar"><span class="s-icon">🔍</span><span class="s-text">Search events...</span></div>
+          <div class="filter-row">
+            <span class="chip chip-solid">All</span>
+            <span class="chip chip-outline">Tech</span>
+            <span class="chip chip-outline">Sports</span>
+            <span class="chip chip-outline">Cultural</span>
+          </div>
+          <div class="divider"></div>
+          <div class="event-row">
+            <div class="er-date"><span class="er-day">15</span><span class="er-mon">MAR</span></div>
+            <div class="er-info"><div class="er-title">Tech Fest 2024</div><div class="er-sub">🏛 Auditorium · 120 seats</div></div>
+            <div class="er-right"><span class="chip chip-amber">Open</span><span style="font-size:8px;color:var(--muted);">78% full</span></div>
+          </div>
+          <div class="event-row">
+            <div class="er-date"><span class="er-day">18</span><span class="er-mon">MAR</span></div>
+            <div class="er-info"><div class="er-title">Business Quiz</div><div class="er-sub">📚 Room 101 · 40 seats</div></div>
+            <div class="er-right"><span class="chip chip-green">Open</span></div>
+          </div>
+          <div class="event-row">
+            <div class="er-date"><span class="er-day">22</span><span class="er-mon">MAR</span></div>
+            <div class="er-info"><div class="er-title">Annual Sports Day</div><div class="er-sub">🏃 Ground · Open seats</div></div>
+            <div class="er-right"><span class="chip chip-green">Open</span></div>
+          </div>
+          <div class="event-row">
+            <div class="er-date" style="background:var(--muted);"><span class="er-day">28</span><span class="er-mon">MAR</span></div>
+            <div class="er-info"><div class="er-title">Cultural Night</div><div class="er-sub">🎭 Auditorium · 200 seats</div></div>
+            <div class="er-right"><span class="chip chip-red">Full</span></div>
+          </div>
+        </div>
+        <div class="tab-bar">
+          <div class="tab-item"><span class="tab-icon">🏠</span><span class="tab-label">Home</span></div>
+          <div class="tab-item active"><span class="tab-icon">📋</span><span class="tab-label">Events</span></div>
+          <div class="tab-item"><span class="tab-icon">🎫</span><span class="tab-label">My Events</span></div>
+          <div class="tab-item"><span class="tab-icon">🔔</span><span class="tab-label">Alerts</span></div>
+          <div class="tab-item"><span class="tab-icon">👤</span><span class="tab-label">Profile</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow-connector"><div class="arrow-line"></div><div class="arrow-label">tap event</div></div>
+
+    <!-- B2: Event Detail -->
+    <div class="phone-wrap">
+      <span class="screen-annotation">B2 · Event Detail</span>
+      <div class="phone">
+        <div class="status-bar"><span class="time">10:03</span><span class="icons">●●● ▮▮▮</span></div>
+        <div class="nav-bar"><span class="nav-back">‹ Events</span><span class="nav-title">Event Detail</span><span class="nav-action">Share</span></div>
+        <div class="screen-body" style="gap:8px;">
+          <div style="background:var(--faint);border:1px solid var(--border);border-radius:10px;height:72px;display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0;">💻</div>
+          <div style="font-size:15px;font-weight:800;">Tech Fest 2024</div>
+          <div class="filter-row"><span class="chip chip-fill">Technology</span><span class="chip chip-amber">Open for registration</span></div>
+          <div class="divider"></div>
+          <div style="display:flex;flex-direction:column;gap:5px;flex-shrink:0;">
+            <div style="display:flex;gap:8px;font-size:10px;"><span>📅</span><span>Saturday, 15 March 2024 · 10:00 AM</span></div>
+            <div style="display:flex;gap:8px;font-size:10px;"><span>🏛</span><span>Main Auditorium, Block A</span></div>
+            <div style="display:flex;gap:8px;font-size:10px;"><span>👤</span><span>Organised by Dept. of Computer Science</span></div>
+            <div style="display:flex;gap:8px;font-size:10px;"><span>🎟</span><span>94 / 120 seats taken</span></div>
+          </div>
+          <div class="prog-wrap">
+            <div class="prog-label-row"><span>Seats available</span><span style="font-weight:700;">26 left</span></div>
+            <div class="prog-track"><div class="prog-fill" style="width:78%;"></div></div>
+          </div>
+          <div style="font-size:10px;color:var(--muted);line-height:1.5;flex-shrink:0;">Annual technology festival featuring competitions in coding, robotics, and digital art. Open to all departments.</div>
+        </div>
+        <div style="padding:10px 14px 14px;background:var(--surface);border-top:1px solid var(--faint);">
+          <div class="btn-primary">Register for this event →</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow-connector"><div class="arrow-line"></div><div class="arrow-label">tap Register</div></div>
+
+    <!-- B3: Registration Form -->
+    <div class="phone-wrap">
+      <span class="screen-annotation">B3 · Register</span>
+      <div class="phone">
+        <div class="status-bar"><span class="time">10:04</span><span class="icons">●●● ▮▮▮</span></div>
+        <div class="nav-bar"><span class="nav-back">‹ Detail</span><span class="nav-title">Register</span><span></span></div>
+        <div class="screen-body" style="gap:8px;">
+          <div style="background:var(--faint);border-radius:8px;padding:9px 11px;font-size:10px;font-weight:700;flex-shrink:0;">Tech Fest 2024 · Mar 15 · Auditorium</div>
+          <div class="form-group">
+            <span class="form-label">Full Name</span>
+            <div class="form-input filled">Priya Sharma</div>
+          </div>
+          <div class="form-group">
+            <span class="form-label">Roll Number</span>
+            <div class="form-input filled">B.COM/22/047</div>
+          </div>
+          <div class="form-group">
+            <span class="form-label">Department</span>
+            <div class="form-input filled">Commerce</div>
+          </div>
+          <div class="form-group">
+            <span class="form-label">Team Name (optional)</span>
+            <div class="form-input placeholder">Enter if participating as team</div>
+          </div>
+          <div style="font-size:9px;color:var(--muted);line-height:1.5;flex-shrink:0;">By registering you agree to attend. Cancellations allowed up to 2 hours before the event.</div>
+          <div class="btn-primary">Confirm Registration →</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow-connector"><div class="arrow-line"></div><div class="arrow-label">confirm</div></div>
+
+    <!-- B4: Confirmation -->
+    <div class="phone-wrap">
+      <span class="screen-annotation">B4 · Confirmed</span>
+      <div class="phone">
+        <div class="status-bar"><span class="time">10:04</span><span class="icons">●●● ▮▮▮</span></div>
+        <div class="screen-body" style="justify-content:center;align-items:center;gap:12px;text-align:center;">
+          <div class="success-icon">✅</div>
+          <div class="success-title">You're registered!</div>
+          <div class="success-sub">A confirmation has been sent to<br><strong>priya@sgcollege.edu</strong></div>
+          <div class="divider" style="width:100%;"></div>
+          <div style="font-size:10px;color:var(--muted);">Your QR code for check-in</div>
+          <div class="qr-box">▦</div>
+          <div style="font-size:9px;color:var(--muted);">Tech Fest 2024 · Mar 15 · Priya Sharma</div>
+          <div class="chip chip-green" style="font-size:10px;padding:4px 12px;">Seat confirmed · 26 remaining</div>
+        </div>
+        <div style="padding:10px 14px 14px;background:var(--surface);border-top:1px solid var(--faint);display:flex;gap:8px;">
+          <div class="btn-secondary" style="flex:1;">Add to Calendar</div>
+          <div class="btn-primary" style="flex:1;">View My Events</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="big-divider"></div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- FLOW C: MY EVENTS & NOTIFICATIONS     -->
+<!-- ══════════════════════════════════════ -->
+<div class="flow-section">
+  <div class="flow-label">
+    <span class="flow-num">Flow C</span>
+    <h2>My Events, Notifications & Feedback (Student)</h2>
+    <div class="flow-line"></div>
+  </div>
+
+  <div class="screens-row">
+
+    <!-- C1: My Events -->
+    <div class="phone-wrap">
+      <span class="screen-annotation">C1 · My Events</span>
+      <div class="phone">
+        <div class="status-bar"><span class="time">11:15</span><span class="icons">●●● ▮▮▮</span></div>
+        <div class="nav-bar"><span></span><span class="nav-title">My Events</span><span></span></div>
+        <div class="screen-body">
+          <div class="filter-row">
+            <span class="chip chip-solid">Upcoming</span>
+            <span class="chip chip-outline">Past</span>
+            <span class="chip chip-outline">Cancelled</span>
+          </div>
+          <div class="event-card">
+            <div class="ec-top"><div class="ec-title">Tech Fest 2024</div><span class="chip chip-green">Confirmed</span></div>
+            <div class="ec-meta"><span>📅 Mar 15 · 10:00 AM</span></div>
+            <div class="ec-meta"><span>🏛 Main Auditorium</span></div>
+            <div style="display:flex;gap:6px;margin-top:2px;">
+              <div class="btn-secondary" style="flex:1;height:28px;font-size:9px;">View QR</div>
+              <div class="btn-secondary" style="flex:1;height:28px;font-size:9px;color:var(--muted);">Cancel</div>
+            </div>
+          </div>
+          <div class="event-card">
+            <div class="ec-top"><div class="ec-title">Business Quiz</div><span class="chip chip-green">Confirmed</span></div>
+            <div class="ec-meta"><span>📅 Mar 18 · 2:00 PM</span></div>
+            <div class="ec-meta"><span>📚 Room 101</span></div>
+          </div>
+          <div class="event-card" style="opacity:0.5;">
+            <div class="ec-top"><div class="ec-title">Cultural Night</div><span class="chip chip-red">Missed</span></div>
+            <div class="ec-meta"><span>📅 Feb 28 · Past event</span></div>
+          </div>
+        </div>
+        <div class="tab-bar">
+          <div class="tab-item"><span class="tab-icon">🏠</span><span class="tab-label">Home</span></div>
+          <div class="tab-item"><span class="tab-icon">📋</span><span class="tab-label">Events</span></div>
+          <div class="tab-item active"><span class="tab-icon">🎫</span><span class="tab-label">My Events</span></div>
+          <div class="tab-item"><span class="tab-icon">🔔</span><span class="tab-label">Alerts</span></div>
+          <div class="tab-item"><span class="tab-icon">👤</span><span class="tab-label">Profile</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow-connector"><div class="arrow-line"></div><div class="arrow-label">event day</div></div>
+
+    <!-- C2: Notifications -->
+    <div class="phone-wrap">
+      <span class="screen-annotation">C2 · Notifications</span>
+      <div class="phone">
+        <div class="status-bar"><span class="time">9:00</span><span class="icons">●●● ▮▮▮</span></div>
+        <div class="nav-bar"><span></span><span class="nav-title">Notifications</span><span class="nav-action">Mark all read</span></div>
+        <div class="screen-body">
+          <div class="section-label">Today</div>
+          <div class="notif-item" style="background:var(--faint);padding:8px 8px;border-radius:8px;margin-bottom:4px;">
+            <div class="notif-icon">⏰</div>
+            <div class="notif-body">
+              <div class="notif-title">Tech Fest is in 1 hour!</div>
+              <div class="notif-text">Doors open at 10:00 AM · Main Auditorium</div>
+            </div>
+            <div class="notif-time">8:59</div>
+          </div>
+          <div class="notif-item">
+            <div class="notif-icon">✅</div>
+            <div class="notif-body">
+              <div class="notif-title">Registration confirmed</div>
+              <div class="notif-text">Business Quiz · Mar 18 · Room 101</div>
+            </div>
+            <div class="notif-time">Yesterday</div>
+          </div>
+          <div class="section-label" style="margin-top:4px;">Earlier</div>
+          <div class="notif-item">
+            <div class="notif-icon">📢</div>
+            <div class="notif-body">
+              <div class="notif-title">New event: Annual Sports Day</div>
+              <div class="notif-text">Registration opens today · Ground</div>
+            </div>
+            <div class="notif-time">Mar 10</div>
+          </div>
+          <div class="notif-item">
+            <div class="notif-icon">⚠️</div>
+            <div class="notif-body">
+              <div class="notif-title">Cultural Night is now full</div>
+              <div class="notif-text">You were on the waitlist</div>
+            </div>
+            <div class="notif-time">Mar 8</div>
+          </div>
+        </div>
+        <div class="tab-bar">
+          <div class="tab-item"><span class="tab-icon">🏠</span><span class="tab-label">Home</span></div>
+          <div class="tab-item"><span class="tab-icon">📋</span><span class="tab-label">Events</span></div>
+          <div class="tab-item"><span class="tab-icon">🎫</span><span class="tab-label">My Events</span></div>
+          <div class="tab-item active"><span class="tab-icon">🔔</span><span class="tab-label">Alerts</span></div>
+          <div class="tab-item"><span class="tab-icon">👤</span><span class="tab-label">Profile</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow-connector"><div class="arrow-line"></div><div class="arrow-label">post-event</div></div>
+
+    <!-- C3: Feedback -->
+    <div class="phone-wrap">
+      <span class="screen-annotation">C3 · Submit Feedback</span>
+      <div class="phone">
+        <div class="status-bar"><span class="time">4:30</span><span class="icons">●●● ▮▮▮</span></div>
+        <div class="nav-bar"><span class="nav-back">‹ Back</span><span class="nav-title">Leave Feedback</span><span></span></div>
+        <div class="screen-body" style="gap:10px;">
+          <div style="background:var(--faint);border-radius:8px;padding:9px 11px;flex-shrink:0;">
+            <div style="font-size:11px;font-weight:700;">Tech Fest 2024</div>
+            <div style="font-size:9px;color:var(--muted);">Attended · Mar 15, 2024</div>
+          </div>
+          <div class="form-group">
+            <span class="form-label">Overall Rating</span>
+            <div class="stars">★★★★☆</div>
+          </div>
+          <div class="form-group">
+            <span class="form-label">How was the event organisation?</span>
+            <div class="stars" style="font-size:14px;">★★★★★</div>
+          </div>
+          <div class="form-group">
+            <span class="form-label">What did you enjoy most?</span>
+            <div class="form-input" style="height:50px;font-size:9px;color:var(--muted);">The coding competition was really well structured and challenging...</div>
+          </div>
+          <div class="form-group">
+            <span class="form-label">Suggestions for improvement</span>
+            <div class="form-input placeholder" style="height:40px;font-size:9px;">Optional — share your ideas</div>
+          </div>
+          <div class="btn-primary">Submit Feedback →</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow-connector"><div class="arrow-line"></div><div class="arrow-label">submit</div></div>
+
+    <!-- C4: Feedback Confirmed -->
+    <div class="phone-wrap">
+      <span class="screen-annotation">C4 · Feedback Sent</span>
+      <div class="phone">
+        <div class="status-bar"><span class="time">4:31</span><span class="icons">●●● ▮▮▮</span></div>
+        <div class="screen-body" style="justify-content:center;align-items:center;gap:12px;text-align:center;">
+          <div style="font-size:40px;">🙏</div>
+          <div class="success-title">Thanks for your feedback!</div>
+          <div class="success-sub">Your response helps the college<br>make future events even better.</div>
+          <div class="divider" style="width:100%;"></div>
+          <div class="stat-row" style="width:100%;">
+            <div class="stat-box" style="text-align:center;"><div class="stat-num">4.2</div><div class="stat-lbl">Avg Rating</div></div>
+            <div class="stat-box" style="text-align:center;"><div class="stat-num">87</div><div class="stat-lbl">Responses</div></div>
+          </div>
+          <div style="font-size:9px;color:var(--muted);">You're one of 87 people who gave feedback</div>
+        </div>
+        <div style="padding:10px 14px 14px;background:var(--surface);border-top:1px solid var(--faint);">
+          <div class="btn-primary">Back to Home</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="big-divider"></div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- FLOW D: FACULTY — CREATE EVENT        -->
+<!-- ══════════════════════════════════════ -->
+<div class="flow-section">
+  <div class="flow-label">
+    <span class="flow-num">Flow D</span>
+    <h2>Faculty — Create Event & Track Registrations</h2>
+    <div class="flow-line"></div>
+  </div>
+
+  <div class="screens-row">
+
+    <!-- D1: Faculty Home -->
+    <div class="phone-wrap">
+      <span class="screen-annotation">D1 · Faculty Home</span>
+      <div class="phone">
+        <div class="status-bar"><span class="time">8:45</span><span class="icons">●●● ▮▮▮</span></div>
+        <div class="nav-bar"><span></span><span class="nav-title">EventSync</span><span class="nav-action">+ New</span></div>
+        <div class="screen-body">
+          <div class="avatar-row">
+            <div class="avatar">👩‍🏫</div>
+            <div class="avatar-info">
+              <div class="av-name">Prof. Meera Singh</div>
+              <div class="av-role">Faculty · Commerce Dept.</div>
+            </div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-box"><div class="stat-num">4</div><div class="stat-lbl">My Events</div></div>
+            <div class="stat-box"><div class="stat-num">213</div><div class="stat-lbl">Registrations</div></div>
+            <div class="stat-box"><div class="stat-num">4.3</div><div class="stat-lbl">Avg Rating</div></div>
+          </div>
+          <div class="section-label">My Active Events</div>
+          <div class="event-row">
+            <div class="er-date"><span class="er-day">18</span><span class="er-mon">MAR</span></div>
+            <div class="er-info"><div class="er-title">Business Quiz</div><div class="er-sub">38 / 40 registered</div></div>
+            <div class="er-right"><span class="chip chip-amber">Almost Full</span></div>
+          </div>
+          <div class="event-row">
+            <div class="er-date"><span class="er-day">25</span><span class="er-mon">MAR</span></div>
+            <div class="er-info"><div class="er-title">Commerce Seminar</div><div class="er-sub">12 / 60 registered</div></div>
+            <div class="er-right"><span class="chip chip-fill">Draft</span></div>
+          </div>
+          <div class="btn-secondary" style="margin-top:4px;">+ Create New Event</div>
+        </div>
+        <div class="tab-bar">
+          <div class="tab-item active"><span class="tab-icon">🏠</span><span class="tab-label">Home</span></div>
+          <div class="tab-item"><span class="tab-icon">📋</span><span class="tab-label">My Events</span></div>
+          <div class="tab-item"><span class="tab-icon">📊</span><span class="tab-label">Reports</span></div>
+          <div class="tab-item"><span class="tab-icon">👤</span><span class="tab-label">Profile</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow-connector"><div class="arrow-line"></div><div class="arrow-label">tap + New</div></div>
+
+    <!-- D2: Create Event -->
+    <div class="phone-wrap">
+      <span class="screen-annotation">D2 · Create Event</span>
+      <div class="phone">
+        <div class="status-bar"><span class="time">8:46</span><span class="icons">●●● ▮▮▮</span></div>
+        <div class="nav-bar"><span class="nav-back">‹ Cancel</span><span class="nav-title">New Event</span><span class="nav-action">Save Draft</span></div>
+        <div class="screen-body" style="gap:7px;">
+          <div class="form-group">
+            <span class="form-label">Event Title</span>
+            <div class="form-input filled">Annual Business Quiz</div>
+          </div>
+          <div class="form-group">
+            <span class="form-label">Category</span>
+            <div class="form-input filled">Academic · Commerce</div>
+          </div>
+          <div style="display:flex;gap:7px;flex-shrink:0;">
+            <div class="form-group" style="flex:1;">
+              <span class="form-label">Date</span>
+              <div class="form-input filled">18 Mar 2024</div>
+            </div>
+            <div class="form-group" style="flex:1;">
+              <span class="form-label">Time</span>
+              <div class="form-input filled">2:00 PM</div>
+            </div>
+          </div>
+          <div class="form-group">
+            <span class="form-label">Venue</span>
+            <div class="form-input filled" style="border-color:#15803D;">Room 101 ✓ Available</div>
+          </div>
+          <div style="display:flex;gap:7px;flex-shrink:0;">
+            <div class="form-group" style="flex:1;">
+              <span class="form-label">Capacity</span>
+              <div class="form-input filled">40</div>
+            </div>
+            <div class="form-group" style="flex:1;">
+              <span class="form-label">Duration</span>
+              <div class="form-input filled">2 hours</div>
+            </div>
+          </div>
+          <div class="callout">✅ Room 101 is available on Mar 18, 2–4 PM. No conflicts detected.</div>
+          <div class="btn-primary">Submit for Approval →</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow-connector"><div class="arrow-line"></div><div class="arrow-label">submit</div></div>
+
+    <!-- D3: Awaiting Approval -->
+    <div class="phone-wrap">
+      <span class="screen-annotation">D3 · Awaiting Approval</span>
+      <div class="phone">
+        <div class="status-bar"><span class="time">8:47</span><span class="icons">●●● ▮▮▮</span></div>
+        <div class="screen-body" style="justify-content:center;align-items:center;gap:12px;text-align:center;">
+          <div style="font-size:38px;">📨</div>
+          <div class="success-title">Submitted for approval</div>
+          <div class="success-sub">Your event has been sent to Admin for review. You'll be notified once it's approved and visible to students.</div>
+          <div style="background:var(--faint);border:1px solid var(--border);border-radius:8px;padding:12px;width:100%;text-align:left;">
+            <div style="font-size:10px;font-weight:700;margin-bottom:6px;">Annual Business Quiz</div>
+            <div style="font-size:9px;color:var(--muted);display:flex;flex-direction:column;gap:3px;">
+              <span>📅 18 March 2024 · 2:00 PM</span>
+              <span>📍 Room 101</span>
+              <span>👥 Capacity: 40</span>
+            </div>
+          </div>
+          <span class="chip chip-amber" style="font-size:10px;padding:4px 14px;">⏳ Pending admin approval</span>
+        </div>
+        <div style="padding:10px 14px 14px;background:var(--surface);border-top:1px solid var(--faint);">
+          <div class="btn-primary">Back to My Events</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow-connector"><div class="arrow-line"></div><div class="arrow-label">event live</div></div>
+
+    <!-- D4: Track Registrations -->
+    <div class="phone-wrap">
+      <span class="screen-annotation">D4 · Track Registrations</span>
+      <div class="phone">
+        <div class="status-bar"><span class="time">3:00</span><span class="icons">●●● ▮▮▮</span></div>
+        <div class="nav-bar"><span class="nav-back">‹ My Events</span><span class="nav-title">Business Quiz</span><span class="nav-action">Export</span></div>
+        <div class="screen-body" style="gap:8px;">
+          <div class="stat-row">
+            <div class="stat-box"><div class="stat-num">38</div><div class="stat-lbl">Registered</div></div>
+            <div class="stat-box"><div class="stat-num">2</div><div class="stat-lbl">Remaining</div></div>
+          </div>
+          <div class="prog-wrap">
+            <div class="prog-label-row"><span>Registration fill rate</span><span style="font-weight:700;">95%</span></div>
+            <div class="prog-track"><div class="prog-fill" style="width:95%;"></div></div>
+          </div>
+          <div class="section-label">Registered Students</div>
+          <div class="divider"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--faint);flex-shrink:0;">
+            <div style="font-size:10px;font-weight:700;">Priya Sharma</div>
+            <span class="chip chip-green">Confirmed</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--faint);flex-shrink:0;">
+            <div style="font-size:10px;font-weight:700;">Ravi Kumar</div>
+            <span class="chip chip-green">Confirmed</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--faint);flex-shrink:0;">
+            <div style="font-size:10px;font-weight:700;">Anjali Mehra</div>
+            <span class="chip chip-green">Confirmed</span>
+          </div>
+          <div style="font-size:9px;color:var(--muted);text-align:center;margin-top:2px;">+35 more · tap Export for full list</div>
+          <div class="btn-secondary">📥 Export Attendance (.CSV)</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="big-divider"></div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- FLOW E: ADMIN DASHBOARD               -->
+<!-- ══════════════════════════════════════ -->
+<div class="flow-section">
+  <div class="flow-label">
+    <span class="flow-num">Flow E</span>
+    <h2>Admin — Dashboard, Approvals & Reports</h2>
+    <div class="flow-line"></div>
+  </div>
+
+  <div class="screens-row">
+
+    <!-- E1: Admin Dashboard -->
+    <div class="phone-wrap">
+      <span class="screen-annotation">E1 · Admin Dashboard</span>
+      <div class="phone">
+        <div class="status-bar"><span class="time">9:00</span><span class="icons">●●● ▮▮▮</span></div>
+        <div class="nav-bar"><span></span><span class="nav-title">Admin Dashboard</span><span class="nav-action">⚙</span></div>
+        <div class="screen-body" style="gap:8px;">
+          <div class="stat-row">
+            <div class="stat-box"><div class="stat-num">24</div><div class="stat-lbl">Total Events</div></div>
+            <div class="stat-box"><div class="stat-num">847</div><div class="stat-lbl">Registrations</div></div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-box"><div class="stat-num">3</div><div class="stat-lbl">Pending Approval</div></div>
+            <div class="stat-box"><div class="stat-num">0</div><div class="stat-lbl">Conflicts</div></div>
+          </div>
+          <div class="section-label">Pending Approvals</div>
+          <div class="admin-row">
+            <div class="ar-left"><div class="ar-title">Business Quiz</div><div class="ar-sub">Prof. Meera · Mar 18 · Room 101</div></div>
+            <div style="display:flex;gap:4px;">
+              <div style="background:#15803D;color:white;border-radius:5px;padding:3px 7px;font-size:8px;font-weight:700;">✓</div>
+              <div style="background:#B91C1C;color:white;border-radius:5px;padding:3px 7px;font-size:8px;font-weight:700;">✕</div>
+            </div>
+          </div>
+          <div class="admin-row">
+            <div class="ar-left"><div class="ar-title">Commerce Seminar</div><div class="ar-sub">Prof. Raj · Mar 25 · Seminar Hall</div></div>
+            <div style="display:flex;gap:4px;">
+              <div style="background:#15803D;color:white;border-radius:5px;padding:3px 7px;font-size:8px;font-weight:700;">✓</div>
+              <div style="background:#B91C1C;color:white;border-radius:5px;padding:3px 7px;font-size:8px;font-weight:700;">✕</div>
+            </div>
+          </div>
+          <div class="section-label" style="margin-top:2px;">Venue Utilisation</div>
+          <div class="prog-wrap">
+            <div class="prog-label-row"><span>Auditorium</span><span>78%</span></div>
+            <div class="prog-track"><div class="prog-fill" style="width:78%;"></div></div>
+          </div>
+          <div class="prog-wrap">
+            <div class="prog-label-row"><span>Room 101</span><span>95%</span></div>
+            <div class="prog-track"><div class="prog-fill" style="width:95%;"></div></div>
+          </div>
+        </div>
+        <div class="tab-bar">
+          <div class="tab-item active"><span class="tab-icon">📊</span><span class="tab-label">Dashboard</span></div>
+          <div class="tab-item"><span class="tab-icon">📋</span><span class="tab-label">Events</span></div>
+          <div class="tab-item"><span class="tab-icon">📅</span><span class="tab-label">Calendar</span></div>
+          <div class="tab-item"><span class="tab-icon">📄</span><span class="tab-label">Reports</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow-connector"><div class="arrow-line"></div><div class="arrow-label">tap Calendar</div></div>
+
+    <!-- E2: College Calendar -->
+    <div class="phone-wrap">
+      <span class="screen-annotation">E2 · College Calendar</span>
+      <div class="phone">
+        <div class="status-bar"><span class="time">9:02</span><span class="icons">●●● ▮▮▮</span></div>
+        <div class="nav-bar"><span class="nav-back">‹ Back</span><span class="nav-title">March 2024</span><span class="nav-action">› April</span></div>
+        <div class="screen-body" style="gap:8px;">
+          <!-- Mini calendar grid -->
+          <div style="flex-shrink:0;">
+            <div style="display:grid;grid-template-columns:repeat(7,1fr);text-align:center;margin-bottom:4px;">
+              {['S','M','T','W','T','F','S'].join('')}
+              <div style="font-size:8px;color:var(--muted);font-weight:600;">S</div><div style="font-size:8px;color:var(--muted);font-weight:600;">M</div><div style="font-size:8px;color:var(--muted);font-weight:600;">T</div><div style="font-size:8px;color:var(--muted);font-weight:600;">W</div><div style="font-size:8px;color:var(--muted);font-weight:600;">T</div><div style="font-size:8px;color:var(--muted);font-weight:600;">F</div><div style="font-size:8px;color:var(--muted);font-weight:600;">S</div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:2px;">
+              <div style="font-size:9px;padding:4px;color:var(--muted);"></div><div style="font-size:9px;padding:4px;color:var(--muted);"></div><div style="font-size:9px;padding:4px;color:var(--muted);"></div><div style="font-size:9px;padding:4px;color:var(--muted);"></div><div style="font-size:9px;padding:4px;color:var(--muted);"></div>
+              <div style="font-size:9px;padding:4px;">1</div><div style="font-size:9px;padding:4px;">2</div>
+              <div style="font-size:9px;padding:4px;">3</div><div style="font-size:9px;padding:4px;">4</div><div style="font-size:9px;padding:4px;">5</div><div style="font-size:9px;padding:4px;">6</div><div style="font-size:9px;padding:4px;">7</div><div style="font-size:9px;padding:4px;">8</div><div style="font-size:9px;padding:4px;">9</div>
+              <div style="font-size:9px;padding:4px;">10</div><div style="font-size:9px;padding:4px;">11</div><div style="font-size:9px;padding:4px;">12</div><div style="font-size:9px;padding:4px;">13</div><div style="font-size:9px;padding:4px;">14</div>
+              <div style="font-size:9px;padding:4px;background:var(--text);color:white;border-radius:4px;">15</div>
+              <div style="font-size:9px;padding:4px;">16</div><div style="font-size:9px;padding:4px;">17</div>
+              <div style="font-size:9px;padding:4px;background:#FEF3C7;border-radius:4px;">18</div>
+              <div style="font-size:9px;padding:4px;">19</div><div style="font-size:9px;padding:4px;">20</div><div style="font-size:9px;padding:4px;">21</div>
+              <div style="font-size:9px;padding:4px;background:#D1FAE5;border-radius:4px;">22</div>
+              <div style="font-size:9px;padding:4px;">23</div><div style="font-size:9px;padding:4px;">24</div><div style="font-size:9px;padding:4px;">25</div>
+            </div>
+          </div>
+          <div class="divider"></div>
+          <div class="section-label">Mar 15 — Events</div>
+          <div class="admin-row">
+            <div class="ar-left"><div class="ar-title">Tech Fest 2024</div><div class="ar-sub">10 AM – 5 PM · Auditorium</div></div>
+            <span class="chip chip-green">Live</span>
+          </div>
+          <div class="section-label">Mar 18 — Events</div>
+          <div class="admin-row">
+            <div class="ar-left"><div class="ar-title">Business Quiz</div><div class="ar-sub">2 PM – 4 PM · Room 101</div></div>
+            <span class="chip chip-amber">Approved</span>
+          </div>
+        </div>
+        <div class="tab-bar">
+          <div class="tab-item"><span class="tab-icon">📊</span><span class="tab-label">Dashboard</span></div>
+          <div class="tab-item"><span class="tab-icon">📋</span><span class="tab-label">Events</span></div>
+          <div class="tab-item active"><span class="tab-icon">📅</span><span class="tab-label">Calendar</span></div>
+          <div class="tab-item"><span class="tab-icon">📄</span><span class="tab-label">Reports</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow-connector"><div class="arrow-line"></div><div class="arrow-label">tap Reports</div></div>
+
+    <!-- E3: Reports -->
+    <div class="phone-wrap">
+      <span class="screen-annotation">E3 · Generate Report</span>
+      <div class="phone">
+        <div class="status-bar"><span class="time">9:05</span><span class="icons">●●● ▮▮▮</span></div>
+        <div class="nav-bar"><span class="nav-back">‹ Back</span><span class="nav-title">Reports</span><span></span></div>
+        <div class="screen-body" style="gap:8px;">
+          <div class="form-group">
+            <span class="form-label">Report Type</span>
+            <div class="form-input filled">Event Participation Report</div>
+          </div>
+          <div style="display:flex;gap:7px;flex-shrink:0;">
+            <div class="form-group" style="flex:1;">
+              <span class="form-label">From</span>
+              <div class="form-input filled">01 Mar 2024</div>
+            </div>
+            <div class="form-group" style="flex:1;">
+              <span class="form-label">To</span>
+              <div class="form-input filled">31 Mar 2024</div>
+            </div>
+          </div>
+          <div class="form-group">
+            <span class="form-label">Department Filter</span>
+            <div class="form-input filled">All Departments</div>
+          </div>
+          <div class="form-group">
+            <span class="form-label">Format</span>
+            <div style="display:flex;gap:6px;">
+              <span class="chip chip-solid">CSV</span>
+              <span class="chip chip-outline">PDF</span>
+              <span class="chip chip-outline">Excel</span>
+            </div>
+          </div>
+          <div class="divider"></div>
+          <div class="section-label">Preview</div>
+          <div style="background:var(--faint);border:1px solid var(--border);border-radius:7px;padding:8px;flex-shrink:0;">
+            <div style="display:flex;justify-content:space-between;font-size:9px;padding:3px 0;border-bottom:1px solid var(--border);font-weight:700;"><span>Event</span><span>Reg.</span><span>Attended</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:9px;padding:3px 0;border-bottom:1px solid var(--faint);"><span>Tech Fest</span><span>94</span><span>88</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:9px;padding:3px 0;"><span>Business Quiz</span><span>38</span><span>36</span></div>
+          </div>
+          <div class="btn-primary">Generate & Download →</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow-connector"><div class="arrow-line"></div><div class="arrow-label">download</div></div>
+
+    <!-- E4: Report Ready -->
+    <div class="phone-wrap">
+      <span class="screen-annotation">E4 · Report Downloaded</span>
+      <div class="phone">
+        <div class="status-bar"><span class="time">9:06</span><span class="icons">●●● ▮▮▮</span></div>
+        <div class="screen-body" style="justify-content:center;align-items:center;gap:12px;text-align:center;">
+          <div style="font-size:38px;">📥</div>
+          <div class="success-title">Report ready!</div>
+          <div class="success-sub">Generated in under 2 minutes.<br>Your file has been downloaded.</div>
+          <div style="background:var(--faint);border:1px solid var(--border);border-radius:8px;padding:12px;width:100%;text-align:left;flex-shrink:0;">
+            <div style="font-size:10px;font-weight:700;margin-bottom:6px;">EventSync_March2024.csv</div>
+            <div style="font-size:9px;color:var(--muted);display:flex;flex-direction:column;gap:3px;">
+              <span>📋 24 events included</span>
+              <span>👥 847 total registrations</span>
+              <span>📅 Period: Mar 1–31, 2024</span>
+            </div>
+          </div>
+          <div class="stat-row" style="width:100%;">
+            <div class="stat-box" style="text-align:center;"><div class="stat-num">93%</div><div class="stat-lbl">Attendance Rate</div></div>
+            <div class="stat-box" style="text-align:center;"><div class="stat-num">4.2</div><div class="stat-lbl">Avg Rating</div></div>
+          </div>
+        </div>
+        <div style="padding:10px 14px 14px;background:var(--surface);border-top:1px solid var(--faint);display:flex;gap:8px;">
+          <div class="btn-secondary" style="flex:1;">Share Report</div>
+          <div class="btn-primary" style="flex:1;">Back to Dashboard</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PAGE FOOTER -->
+<div style="max-width:1400px;margin:0 auto;padding-top:32px;border-top:2px solid var(--text);display:flex;justify-content:space-between;align-items:center;">
+  <div style="font-size:11px;color:var(--muted);">EventSync · Low-Fidelity Wireframes · WF-01 · v1.0 · June 2026</div>
+  <div style="font-size:11px;color:var(--muted);">Prepared by <strong style="color:var(--text);">Shruti Vishwakarma</strong> · Aspiring Business Analyst</div>
+  <div style="font-size:11px;color:var(--muted);">5 Flows · 20 Screens</div>
+</div>
+
+</body>
+</html>
